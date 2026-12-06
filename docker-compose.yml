@@ -1,0 +1,30 @@
+﻿version: '3.8'
+services:
+  mysql-billing:
+    image: mysql:8.0
+    container_name: mirth-billing-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: 1111
+      MYSQL_DATABASE: hospital_revenue_hub
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./sql:/docker-entrypoint-initdb.d
+    networks:
+      - healthcare-net
+
+  mirth-billing:
+    image: nextgenhealthcare/connect:4.5.2
+    container_name: mirth-billing-engine
+    depends_on:
+      - mysql-billing
+    ports:
+      - "8444:8443"
+      - "6662:6662"
+      - "6663:6663"
+    networks:
+      - healthcare-net
+
+networks:
+  healthcare-net:
+    driver: bridge
