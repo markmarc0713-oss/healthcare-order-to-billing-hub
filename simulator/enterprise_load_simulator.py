@@ -18,7 +18,7 @@ DB_CONFIG = {
     'host': '127.0.0.1',
     'port': 3307,
     'user': 'root',
-    'password': '1111',
+    'password': 'YOUR_DB_PASSWORD',
     'database': 'hospital_revenue_hub'
 }
 
